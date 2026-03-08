@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>A23 智能文档理解系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <main class="left-panel">
+            <div class="top-row">
+                <section class="card res-card">
+                    <div class="card-header">
+                        <span><i class="fas fa-folder-open"></i> 资源管理</span>
+                        <button class="clear-btn" id="btnClearFiles">清空</button>
+                    </div>
+                    <div class="upload-area">
+                        <input type="file" id="fileInput" hidden multiple accept=".docx,.pdf,.xlsx,.txt,.md">
+                        <label for="fileInput" class="upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>点击或拖拽上传</p>
+                            <p class="upload-hint">支持 .docx、.pdf、.xlsx、.txt、.md</p>
+                        </label>
+                    </div>
+                    <div id="progressSection" class="progress-section hidden">
+                        <div class="progress-info"><span>上传中...</span><span id="percentText">0%</span></div>
+                        <div class="progress-bar-container"><div id="progressBar" class="progress-bar-fill"></div></div>
+                    </div>
+                    <div class="file-list-container"><ul id="fileList"></ul></div>
+                    <div id="successInfo" class="success-info">
+                        <span id="summaryText"></span>
+                    </div>
+                </section>
+
+                <section class="card tpl-card">
+                    <div class="card-header">
+                        <span><i class="fas fa-file-invoice"></i> 模板配置</span>
+                        <button class="clear-btn" id="btnClearTpl">清空</button>
+                    </div>
+                    <div class="upload-area">
+                        <input type="file" id="tplInput" hidden accept=".docx,.xlsx">
+                        <label for="tplInput" class="upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>点击或拖拽上传</p>
+                            <p class="upload-hint">支持 .xlsx、.docx（仅支持单文件）</p>
+                        </label>
+                    </div>
+                    <div id="tplProgressSection" class="progress-section hidden">
+                        <div class="progress-info"><span>模板上传中...</span><span id="tplPercentText">0%</span></div>
+                        <div class="progress-bar-container"><div id="tplProgressBar" class="progress-bar-fill"></div></div>
+                    </div>
+                    <div class="file-list-container"><ul id="tplFileList"></ul></div>
+                    <div id="tplSuccessInfo" class="success-info">
+                        <span id="tplSummaryText"></span>
+                    </div>
+                </section>
+            </div>
+
+            <section class="card chat-card">
+                <div class="card-header">
+                    <span><i class="fas fa-robot"></i> AI 指挥中心</span>
+                    <button class="clear-btn" id="btnResetChat">重置</button>
+                </div>
+                <div class="chat-display" id="chatDisplay"></div>
+                <div class="chat-input-box">
+                    <div class="input-wrapper">
+                        <textarea id="chatInput" placeholder="输入提取或修改指令..." rows="1"></textarea>
+                    </div>
+                    <button class="btn-send" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i> 执行
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <aside class="right-panel card">
+            <div class="card-header">
+                <span><i class="fas fa-project-diagram"></i> 数字孪生看板</span>
+                <div class="view-tabs">
+                    <button class="tab-btn active" id="btnOriginal">原始文档</button>
+                    <button class="tab-btn" id="btnResults">填写成果</button>
+                </div>
+            </div>
+            <div class="viewer-area" id="kanbanViewer"></div>
+            <div class="panel-footer hidden" id="kanbanFooter">
+                <button class="btn-new-export hidden" id="btnNewExport">导出文档</button>
+            </div>
+        </aside>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
